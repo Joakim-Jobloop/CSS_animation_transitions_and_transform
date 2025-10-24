@@ -1,0 +1,163 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.box {
+  height: 100px;
+  width: 100px;
+  background-color: blue;
+}
+
+.moveBox {
+  transform: translateX(100px) translateY(100px);
+  /* scale: 1.1; */
+  /* translate: ; */
+  transition: 1s cubic-bezier(0, -1.53, 1, -0.08) all;
+
+  /* transition-duration: 1s; */
+  /* transition-timing-function: cubic-bezier(0, -1.53, 1, -0.08); */
+  /* transition-property: all;  */
+  /*? man kan bruke mer enn en property i denne (f.eks: transition-property: background-color transform */
+  /* transition-delay: 1s; */
+  /* transition-behavior: normal; */
+}
+
+.moveBox:hover {
+  background-color: brown;
+  transform: translateX(100px) translateY(100px) rotate(20deg) scale(1.5);
+}
+
+.animBox {
+  height: 100px;
+  width: 100px;
+  background-color: green;
+  position: absolute;
+}
+
+.animMoveBox {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* animation: name duration timing-function delay iteration-count direction fill-mode; */
+  animation: slideUp 1s ease infinite alternate;
+}
+
+@keyframes crazy {
+  0% {
+    background-color: green;
+    transform: translate(-40%, -50%);
+    /* top: 40%;
+    left: 50%; */
+    width: 100px;
+    height: 100px;
+  }
+  50% {
+    background-color: yellow;
+    transform: translate(-40%, -40%);
+    /* top: 40%;
+    left: 40%; */
+    width: 50px;
+    height: 150px;
+  }
+  100% {
+    background-color: red;
+    transform: translate(-80%, -90%);
+    /* top: 90%;
+    left: 80%; */
+    width: 200px;
+    height: 70px;
+  }
+}
+
+@keyframes glow {
+  0% {
+    opacity: 30%;
+  }
+  100% {
+    opacity: 100%;
+  }
+}
+@keyframes slideRight {
+  0% {
+    translate: -100%;
+    opacity: 0%;
+  }
+  100% {
+    translate: 0%;
+    opacity: 100%;
+  }
+}
+@keyframes slideLeft {
+  0% {
+    translate: 100%;
+    opacity: 0%;
+  }
+  100% {
+    translate: 0%;
+    opacity: 100%;
+  }
+}
+@keyframes slideUp {
+  0% {
+    transform: translateY(0%);
+    opacity: 100%;
+  }
+  100% {
+    translate: translateY(100%);
+    opacity: 0%;
+  }
+}
+@keyframes slideDown {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0%;
+  }
+  100% {
+    translate: translateY(0%);
+    opacity: 100%;
+  }
+}
+@keyframes appear {
+  0% {
+    opacity: 0%;
+  }
+  100% {
+    opacity: 100%;
+  }
+}
+
+@keyframes cookieShake {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(10deg) scale(1.1);
+  }
+  30% {
+    transform: rotate(-20deg) scale(1.1);
+  }
+  40% {
+    transform: rotate(20deg) scale(1.1);
+  }
+  50% {
+    transform: rotate(-30deg) scale(1.1);
+  }
+  60% {
+    transform: rotate(20deg) scale(1.1);
+  }
+  70% {
+    transform: rotate(-20deg) scale(1.1);
+  }
+  80% {
+    transform: rotate(-10deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
